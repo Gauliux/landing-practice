@@ -1,0 +1,2043 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Лист и Чашка — чайная лавка</title>
+<meta name="description" content="Чайная лавка «Лист и Чашка»: свежий чай с плантаций, дегустации, подарочные наборы и доставка по всей России.">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+/* ============================================================
+   ПЕРЕМЕННЫЕ И БАЗОВЫЕ СТИЛИ
+   ============================================================ */
+:root{
+  --cream:#f8f4ea;
+  --paper:#fffdf8;
+  --sand:#efe7d8;
+  --bark:#2f2a25;
+  --muted:#6f6558;
+  --green:#3a5a44;
+  --green-deep:#27402f;
+  --terra:#bf6b3f;
+  --gold:#d7a84a;
+  --line:rgba(47,42,37,.12);
+  --shadow-sm:0 2px 10px rgba(47,42,37,.06);
+  --shadow-md:0 12px 30px rgba(47,42,37,.10);
+  --shadow-lg:0 26px 60px rgba(47,42,37,.16);
+  --radius:20px;
+  --maxw:1180px;
+  --font-sans:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --font-serif:Georgia,"Iowan Old Style","Times New Roman",serif;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+
+html{
+  scroll-behavior:smooth;
+  scroll-padding-top:88px;
+  -webkit-text-size-adjust:100%;
+}
+
+body{
+  margin:0;
+  background:var(--cream);
+  color:var(--bark);
+  font-family:var(--font-sans);
+  font-size:16px;
+  line-height:1.65;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+
+h1,h2,h3,h4{
+  font-family:var(--font-serif);
+  font-weight:600;
+  line-height:1.18;
+  letter-spacing:-.01em;
+  margin:0;
+}
+
+p{margin:0}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+ul{margin:0;padding:0;list-style:none}
+img,svg{display:block;max-width:100%}
+
+:focus-visible{
+  outline:2px solid var(--terra);
+  outline-offset:3px;
+  border-radius:8px;
+}
+
+.container{
+  width:min(100% - 40px, var(--maxw));
+  margin-inline:auto;
+}
+
+/* ============================================================
+   ОБЩИЕ ЭЛЕМЕНТЫ
+   ============================================================ */
+.section{
+  padding:96px 0;
+  scroll-margin-top:88px;
+}
+
+.eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  font-size:.76rem;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  font-weight:700;
+  color:var(--terra);
+  margin-bottom:14px;
+}
+.eyebrow::before{
+  content:"";
+  width:26px;height:2px;
+  background:var(--terra);
+  border-radius:2px;
+}
+
+.section-head{
+  max-width:660px;
+  margin-bottom:48px;
+}
+.section-title{
+  font-size:clamp(1.75rem,3.4vw,2.6rem);
+}
+.section-sub{
+  margin-top:14px;
+  color:var(--muted);
+  font-size:1.02rem;
+}
+
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  padding:14px 30px;
+  border-radius:999px;
+  font-weight:600;
+  font-size:.97rem;
+  border:1px solid transparent;
+  cursor:pointer;
+  transition:transform .25s ease, box-shadow .25s ease, background-color .25s ease, color .25s ease, border-color .25s ease;
+}
+.btn-primary{
+  background:var(--green);
+  color:#fdfbf5;
+  box-shadow:0 10px 24px rgba(58,90,68,.26);
+}
+.btn-primary:hover{
+  background:var(--green-deep);
+  transform:translateY(-3px);
+  box-shadow:0 16px 34px rgba(58,90,68,.32);
+}
+.btn-ghost{
+  background:transparent;
+  color:var(--green-deep);
+  border-color:rgba(58,90,68,.32);
+}
+.btn-ghost:hover{
+  background:rgba(58,90,68,.08);
+  transform:translateY(-3px);
+}
+.btn:active{transform:translateY(-1px)}
+
+/* Появление при прокрутке */
+.js .reveal{
+  opacity:0;
+  transform:translateY(26px);
+  transition:opacity .7s ease, transform .7s ease;
+  transition-delay:var(--d,0s);
+}
+.js .reveal.visible{
+  opacity:1;
+  transform:none;
+}
+
+/* ============================================================
+   SVG-ИЛЛЮСТРАЦИИ (чашки)
+   ============================================================ */
+.svg-shadow{fill:#d9cdb6;opacity:.55}
+.svg-saucer{fill:#efe6d5}
+.svg-saucer-in{fill:#f8f2e6}
+.svg-cup{fill:#fffdf8}
+.svg-handle{fill:none;stroke:#f8f2e6;stroke-linecap:round}
+.svg-liquid{fill:var(--liquid,#a8612f)}
+.svg-liquid-hi{fill:#ffffff;opacity:.22}
+.svg-rim{fill:none;stroke:#fffdf8;stroke-linecap:round}
+.svg-steam{fill:none;stroke:#cdc0a9;stroke-linecap:round;opacity:.9}
+.svg-leaf{fill:var(--leaf,#8fb46c)}
+
+.hero-cup .svg-handle{stroke-width:20}
+.hero-cup .svg-rim{stroke-width:7}
+.hero-cup .svg-steam{stroke-width:7}
+
+.tea-art .svg-handle{stroke-width:11}
+.tea-art .svg-rim{stroke-width:5}
+.tea-art .svg-steam{stroke-width:4}
+
+/* ============================================================
+   ШАПКА
+   ============================================================ */
+.site-header{
+  position:fixed;
+  inset:0 0 auto 0;
+  z-index:120;
+  background:rgba(248,244,234,.82);
+  -webkit-backdrop-filter:blur(14px);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid transparent;
+  transition:background-color .3s ease, border-color .3s ease, box-shadow .3s ease;
+}
+.site-header.scrolled{
+  background:rgba(255,253,248,.95);
+  border-bottom-color:var(--line);
+  box-shadow:var(--shadow-sm);
+}
+
+.header-inner{
+  display:flex;
+  align-items:center;
+  gap:22px;
+  height:74px;
+}
+
+.logo{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-shrink:0;
+}
+.logo-mark{
+  width:38px;height:38px;
+  display:grid;place-items:center;
+  border-radius:12px;
+  background:linear-gradient(140deg,#eef3e4,#dbe7cd);
+  color:var(--green);
+  transition:transform .35s ease;
+}
+.logo:hover .logo-mark{transform:rotate(-8deg) scale(1.05)}
+.logo-mark svg{width:21px;height:21px}
+.logo-text{
+  font-family:var(--font-serif);
+  font-size:1.22rem;
+  font-weight:700;
+  letter-spacing:.01em;
+  white-space:nowrap;
+}
+.logo-text span{color:var(--terra)}
+
+.nav{
+  display:flex;
+  align-items:center;
+  gap:26px;
+  margin-left:auto;
+}
+.nav a{
+  position:relative;
+  font-size:.94rem;
+  font-weight:500;
+  padding:6px 0;
+  color:var(--bark);
+  transition:color .22s ease;
+}
+.nav a::after{
+  content:"";
+  position:absolute;
+  left:0;right:0;bottom:0;
+  height:2px;
+  border-radius:2px;
+  background:var(--terra);
+  transform:scaleX(0);
+  transform-origin:left;
+  transition:transform .28s ease;
+}
+.nav a:hover{color:var(--terra)}
+.nav a:hover::after,
+.nav a.active::after{transform:scaleX(1)}
+.nav a.active{color:var(--terra)}
+
+.header-actions{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.cart-btn{
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:10px 16px;
+  border-radius:999px;
+  background:var(--green);
+  color:#fdfbf5;
+  font-size:.9rem;
+  font-weight:600;
+  transition:background-color .25s ease, transform .25s ease, box-shadow .25s ease;
+}
+.cart-btn:hover{
+  background:var(--green-deep);
+  transform:translateY(-2px);
+  box-shadow:0 10px 22px rgba(58,90,68,.28);
+}
+.cart-btn svg{width:19px;height:19px}
+.cart-count{
+  min-width:22px;
+  height:22px;
+  padding:0 6px;
+  display:inline-grid;
+  place-items:center;
+  border-radius:999px;
+  background:#fdfbf5;
+  color:var(--green-deep);
+  font-size:.76rem;
+  font-weight:700;
+  line-height:1;
+}
+.cart-count.pop{animation:pop .35s ease}
+@keyframes pop{
+  0%{transform:scale(1)}
+  50%{transform:scale(1.45)}
+  100%{transform:scale(1)}
+}
+
+.burger{
+  display:none;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  width:44px;height:44px;
+  border-radius:12px;
+  border:1px solid var(--line);
+  background:var(--paper);
+  transition:background-color .25s ease;
+}
+.burger:hover{background:#fff}
+.burger span{
+  display:block;
+  width:20px;height:2px;
+  border-radius:2px;
+  background:var(--bark);
+  transition:transform .3s ease, opacity .3s ease;
+}
+.burger.active span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger.active span:nth-child(2){opacity:0}
+.burger.active span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* ============================================================
+   ГЛАВНЫЙ ЭКРАН
+   ============================================================ */
+.hero{
+  position:relative;
+  padding:140px 0 92px;
+  overflow:hidden;
+  scroll-margin-top:88px;
+}
+.hero::before{
+  content:"";
+  position:absolute;
+  top:-190px;right:-160px;
+  width:620px;height:620px;
+  border-radius:50%;
+  background:radial-gradient(circle at 35% 35%, rgba(123,163,92,.30), rgba(123,163,92,0) 68%);
+  pointer-events:none;
+}
+.hero::after{
+  content:"";
+  position:absolute;
+  bottom:-220px;left:-180px;
+  width:560px;height:560px;
+  border-radius:50%;
+  background:radial-gradient(circle at 50% 50%, rgba(191,107,63,.18), rgba(191,107,63,0) 70%);
+  pointer-events:none;
+}
+
+.hero-grid{
+  position:relative;
+  display:grid;
+  grid-template-columns:1.05fr .95fr;
+  gap:56px;
+  align-items:center;
+}
+
+.hero-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  padding:8px 16px 8px 12px;
+  border-radius:999px;
+  background:rgba(255,253,248,.85);
+  border:1px solid var(--line);
+  font-size:.82rem;
+  font-weight:600;
+  color:var(--green-deep);
+  margin-bottom:22px;
+}
+.hero-badge .dot{
+  width:8px;height:8px;
+  border-radius:50%;
+  background:var(--terra);
+  box-shadow:0 0 0 4px rgba(191,107,63,.16);
+}
+
+.hero h1{
+  font-size:clamp(2.4rem,5.4vw,4.1rem);
+  line-height:1.05;
+  letter-spacing:-.02em;
+}
+.hero h1 em{
+  font-style:italic;
+  color:var(--green);
+}
+.hero-sub{
+  margin-top:22px;
+  max-width:520px;
+  font-size:1.06rem;
+  color:var(--muted);
+}
+.hero-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:14px;
+  margin-top:34px;
+}
+.hero-facts{
+  display:flex;
+  flex-wrap:wrap;
+  gap:28px;
+  margin-top:44px;
+  padding-top:26px;
+  border-top:1px solid var(--line);
+}
+.hero-facts li{display:flex;flex-direction:column}
+.hero-facts strong{
+  font-family:var(--font-serif);
+  font-size:1.4rem;
+  color:var(--green-deep);
+}
+.hero-facts span{font-size:.84rem;color:var(--muted)}
+
+.hero-visual{
+  position:relative;
+  display:grid;
+  place-items:center;
+  min-height:440px;
+}
+.hero-disc{
+  position:absolute;
+  width:min(100%,430px);
+  aspect-ratio:1;
+  border-radius:50%;
+  background:radial-gradient(circle at 34% 28%, #fdf8ec, #e7dcc6 72%);
+  box-shadow:inset 0 0 0 1px rgba(47,42,37,.06), var(--shadow-md);
+}
+.hero-cup{
+  position:relative;
+  width:min(100%,400px);
+  filter:drop-shadow(0 20px 30px rgba(47,42,37,.14));
+}
+.float-tag{
+  position:absolute;
+  padding:10px 16px;
+  border-radius:14px;
+  background:var(--paper);
+  border:1px solid var(--line);
+  box-shadow:var(--shadow-md);
+  font-size:.84rem;
+  font-weight:600;
+  color:var(--green-deep);
+  animation:floaty 5.5s ease-in-out infinite;
+}
+.tag-1{top:6%;left:-1%}
+.tag-2{bottom:10%;right:-1%;animation-delay:-2.7s}
+@keyframes floaty{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-11px)}
+}
+
+/* ============================================================
+   О МАГАЗИНЕ
+   ============================================================ */
+.about-grid{
+  display:grid;
+  grid-template-columns:1.25fr .75fr;
+  gap:56px;
+  align-items:start;
+}
+.about-text p{
+  color:var(--muted);
+  margin-top:18px;
+  font-size:1.02rem;
+}
+.about-text p:first-of-type{margin-top:22px}
+
+.about-stats{
+  display:flex;
+  flex-wrap:wrap;
+  gap:20px;
+  margin-top:36px;
+}
+.about-stats li{
+  flex:1 1 140px;
+  padding:18px 20px;
+  border-radius:16px;
+  background:rgba(255,253,248,.8);
+  border:1px solid var(--line);
+  transition:transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+}
+.about-stats li:hover{
+  transform:translateY(-5px);
+  box-shadow:var(--shadow-md);
+  border-color:rgba(58,90,68,.22);
+}
+.about-stats strong{
+  display:block;
+  font-family:var(--font-serif);
+  font-size:1.55rem;
+  color:var(--green-deep);
+  line-height:1.2;
+}
+.about-stats span{font-size:.85rem;color:var(--muted)}
+
+.about-card{
+  position:relative;
+  padding:36px 32px 32px;
+  border-radius:var(--radius);
+  background:linear-gradient(160deg,#3d5c47,#2b4534);
+  color:#f0ece0;
+  box-shadow:var(--shadow-lg);
+  overflow:hidden;
+}
+.about-card::after{
+  content:"";
+  position:absolute;
+  right:-70px;bottom:-70px;
+  width:190px;height:190px;
+  border-radius:50%;
+  background:radial-gradient(circle, rgba(215,168,74,.28), rgba(215,168,74,0) 70%);
+}
+.quote-mark{
+  font-family:var(--font-serif);
+  font-size:4rem;
+  line-height:.7;
+  color:var(--gold);
+  opacity:.85;
+}
+.quote-text{
+  position:relative;
+  margin-top:14px;
+  font-family:var(--font-serif);
+  font-size:1.16rem;
+  line-height:1.55;
+  font-style:italic;
+}
+.quote-author{
+  position:relative;
+  display:flex;
+  align-items:center;
+  gap:14px;
+  margin-top:26px;
+  padding-top:22px;
+  border-top:1px solid rgba(240,236,224,.2);
+}
+.author-avatar{
+  width:44px;height:44px;
+  display:grid;place-items:center;
+  border-radius:50%;
+  background:rgba(215,168,74,.22);
+  color:#f4e2b8;
+  font-family:var(--font-serif);
+  font-size:1.1rem;
+  font-weight:700;
+}
+.quote-author strong{display:block;font-size:.95rem}
+.quote-author span{font-size:.82rem;color:rgba(240,236,224,.72)}
+
+/* ============================================================
+   ПРЕИМУЩЕСТВА
+   ============================================================ */
+.advantages{
+  background:linear-gradient(180deg,#f1ebde,#f8f4ea);
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+}
+.adv-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:22px;
+}
+.adv-card{
+  padding:30px 26px;
+  border-radius:var(--radius);
+  background:var(--paper);
+  border:1px solid var(--line);
+  transition:transform .32s ease, box-shadow .32s ease, border-color .32s ease;
+}
+.adv-card:hover{
+  transform:translateY(-7px);
+  box-shadow:var(--shadow-md);
+  border-color:rgba(58,90,68,.22);
+}
+.adv-icon{
+  width:54px;height:54px;
+  display:grid;place-items:center;
+  border-radius:16px;
+  background:linear-gradient(140deg,#eef3e4,#dde8ce);
+  color:var(--green);
+  margin-bottom:18px;
+  transition:transform .35s ease;
+}
+.adv-card:hover .adv-icon{transform:rotate(-6deg) scale(1.06)}
+.adv-icon svg{width:26px;height:26px}
+.adv-card h3{font-size:1.1rem;margin-bottom:8px}
+.adv-card p{font-size:.92rem;color:var(--muted)}
+
+/* ============================================================
+   КАТАЛОГ
+   ============================================================ */
+.tea-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(290px,1fr));
+  gap:28px;
+}
+.tea-card{
+  display:flex;
+  flex-direction:column;
+  border-radius:var(--radius);
+  background:var(--paper);
+  border:1px solid var(--line);
+  overflow:hidden;
+  box-shadow:var(--shadow-sm);
+  transition:transform .35s ease, box-shadow .35s ease, border-color .35s ease;
+}
+.tea-card:hover{
+  transform:translateY(-8px);
+  box-shadow:var(--shadow-lg);
+  border-color:rgba(58,90,68,.2);
+}
+.tea-art{
+  display:grid;
+  place-items:center;
+  padding:22px 0 8px;
+  background:linear-gradient(150deg,var(--tint1,#eef4e6),var(--tint2,#dce9ce));
+}
+.tea-art svg{
+  width:78%;
+  max-width:210px;
+  transition:transform .45s ease;
+}
+.tea-card:hover .tea-art svg{transform:scale(1.06) rotate(-2deg)}
+
+.tea-body{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  flex:1;
+  padding:20px 22px 24px;
+}
+.tea-type{
+  font-size:.74rem;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  font-weight:700;
+  color:var(--terra);
+}
+.tea-name{font-size:1.2rem}
+.tea-desc{
+  flex:1;
+  font-size:.92rem;
+  color:var(--muted);
+}
+.tea-meta{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-top:8px;
+  padding-top:16px;
+  border-top:1px dashed var(--line);
+}
+.tea-price{
+  font-family:var(--font-serif);
+  font-size:1.32rem;
+  font-weight:700;
+  color:var(--green-deep);
+  white-space:nowrap;
+}
+.add-btn{
+  padding:10px 20px;
+  border-radius:999px;
+  border:1px solid rgba(58,90,68,.32);
+  background:transparent;
+  color:var(--green-deep);
+  font-size:.86rem;
+  font-weight:600;
+  transition:background-color .25s ease, color .25s ease, transform .25s ease, border-color .25s ease;
+}
+.add-btn:hover{
+  background:var(--green);
+  border-color:var(--green);
+  color:#fdfbf5;
+  transform:translateY(-2px);
+}
+.add-btn:active{transform:translateY(0) scale(.97)}
+
+/* ============================================================
+   ЗАВАРИВАНИЕ
+   ============================================================ */
+.brewing{
+  position:relative;
+  background:linear-gradient(160deg,#31503c,#22382c);
+  color:#f2eee2;
+  overflow:hidden;
+}
+.brewing::before{
+  content:"";
+  position:absolute;
+  top:-160px;right:-140px;
+  width:520px;height:520px;
+  border-radius:50%;
+  background:radial-gradient(circle, rgba(215,168,74,.16), rgba(215,168,74,0) 70%);
+  pointer-events:none;
+}
+.brewing .eyebrow{color:var(--gold)}
+.brewing .eyebrow::before{background:var(--gold)}
+.brewing .section-sub{color:rgba(242,238,226,.72)}
+
+.brew-tabs{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-bottom:28px;
+}
+.brew-tab{
+  padding:11px 24px;
+  border-radius:999px;
+  border:1px solid rgba(242,238,226,.24);
+  background:rgba(255,255,255,.04);
+  color:rgba(242,238,226,.82);
+  font-size:.9rem;
+  font-weight:600;
+  transition:background-color .25s ease, color .25s ease, border-color .25s ease, transform .25s ease;
+}
+.brew-tab:hover{
+  background:rgba(255,255,255,.12);
+  color:#fff;
+  transform:translateY(-2px);
+}
+.brew-tab.active{
+  background:var(--gold);
+  border-color:var(--gold);
+  color:#2b2419;
+}
+
+.brew-panel{
+  padding:34px;
+  border-radius:var(--radius);
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(242,238,226,.16);
+  -webkit-backdrop-filter:blur(6px);
+  backdrop-filter:blur(6px);
+}
+.brew-params{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:22px;
+}
+.brew-param{
+  padding:20px 22px;
+  border-radius:16px;
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(242,238,226,.12);
+  transition:transform .3s ease, background-color .3s ease;
+}
+.brew-param:hover{
+  transform:translateY(-4px);
+  background:rgba(255,255,255,.1);
+}
+.bp-label{
+  display:block;
+  font-size:.75rem;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:rgba(242,238,226,.62);
+  margin-bottom:8px;
+}
+.bp-value{
+  font-family:var(--font-serif);
+  font-size:1.35rem;
+  color:#f7eccf;
+  line-height:1.25;
+}
+.brew-tip{
+  margin-top:24px;
+  padding-top:22px;
+  border-top:1px solid rgba(242,238,226,.16);
+  font-size:.96rem;
+  color:rgba(242,238,226,.85);
+}
+.brew-tip::before{
+  content:"Совет: ";
+  font-weight:700;
+  color:var(--gold);
+}
+
+.brew-rules{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+  margin-top:28px;
+}
+.brew-rules li{
+  display:flex;
+  gap:14px;
+  align-items:flex-start;
+  padding:18px 20px;
+  border-radius:16px;
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(242,238,226,.1);
+  font-size:.92rem;
+  color:rgba(242,238,226,.82);
+  transition:background-color .3s ease, transform .3s ease;
+}
+.brew-rules li:hover{background:rgba(255,255,255,.09);transform:translateY(-3px)}
+.rule-num{
+  flex-shrink:0;
+  width:28px;height:28px;
+  display:grid;place-items:center;
+  border-radius:50%;
+  background:rgba(215,168,74,.2);
+  color:var(--gold);
+  font-family:var(--font-serif);
+  font-weight:700;
+  font-size:.9rem;
+}
+
+/* ============================================================
+   ДОСТАВКА
+   ============================================================ */
+.delivery-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:24px;
+}
+.delivery-card{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  padding:32px 28px;
+  border-radius:var(--radius);
+  background:var(--paper);
+  border:1px solid var(--line);
+  box-shadow:var(--shadow-sm);
+  transition:transform .32s ease, box-shadow .32s ease, border-color .32s ease;
+}
+.delivery-card:hover{
+  transform:translateY(-7px);
+  box-shadow:var(--shadow-md);
+  border-color:rgba(58,90,68,.22);
+}
+.delivery-icon{
+  width:52px;height:52px;
+  display:grid;place-items:center;
+  border-radius:16px;
+  background:linear-gradient(140deg,#fbf0e4,#f3ddc7);
+  color:var(--terra);
+  margin-bottom:6px;
+}
+.delivery-icon svg{width:26px;height:26px}
+.delivery-card h3{font-size:1.12rem}
+.delivery-card p{font-size:.92rem;color:var(--muted);flex:1}
+.delivery-price{
+  display:flex;
+  align-items:baseline;
+  gap:8px;
+  padding-top:16px;
+  border-top:1px dashed var(--line);
+  font-family:var(--font-serif);
+  font-size:1.18rem;
+  font-weight:700;
+  color:var(--green-deep);
+}
+.delivery-price small{
+  font-family:var(--font-sans);
+  font-size:.8rem;
+  font-weight:500;
+  color:var(--muted);
+}
+.delivery-note{
+  margin-top:32px;
+  padding:22px 26px;
+  border-radius:16px;
+  background:rgba(58,90,68,.07);
+  border:1px solid rgba(58,90,68,.16);
+  font-size:.94rem;
+  color:var(--green-deep);
+}
+
+/* ============================================================
+   КОНТАКТЫ
+   ============================================================ */
+.contacts{
+  background:linear-gradient(180deg,#f1ebde,#f8f4ea);
+  border-top:1px solid var(--line);
+}
+.contacts-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:56px;
+  align-items:start;
+}
+.contact-list{
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+  margin-top:32px;
+}
+.contact-list li{
+  display:flex;
+  gap:16px;
+  align-items:center;
+  padding:16px 18px;
+  border-radius:16px;
+  background:var(--paper);
+  border:1px solid var(--line);
+  transition:transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+}
+.contact-list li:hover{
+  transform:translateX(5px);
+  box-shadow:var(--shadow-md);
+  border-color:rgba(58,90,68,.22);
+}
+.contact-icon{
+  flex-shrink:0;
+  width:44px;height:44px;
+  display:grid;place-items:center;
+  border-radius:13px;
+  background:linear-gradient(140deg,#eef3e4,#dde8ce);
+  color:var(--green);
+}
+.contact-icon svg{width:21px;height:21px}
+.contact-list span{
+  display:block;
+  font-size:.76rem;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--muted);
+  font-weight:600;
+}
+.contact-list strong{
+  font-size:1rem;
+  font-weight:600;
+  color:var(--bark);
+}
+.contact-list a:hover strong{color:var(--terra)}
+
+.contact-form{
+  padding:34px 32px;
+  border-radius:var(--radius);
+  background:var(--paper);
+  border:1px solid var(--line);
+  box-shadow:var(--shadow-md);
+}
+.contact-form h3{
+  font-size:1.3rem;
+  margin-bottom:6px;
+}
+.form-hint{
+  font-size:.9rem;
+  color:var(--muted);
+  margin-bottom:22px;
+}
+.form-field{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  margin-bottom:16px;
+}
+.form-field label{
+  font-size:.82rem;
+  font-weight:600;
+  color:var(--muted);
+}
+.form-field input,
+.form-field textarea{
+  width:100%;
+  padding:13px 16px;
+  border-radius:13px;
+  border:1px solid rgba(47,42,37,.16);
+  background:var(--cream);
+  font:inherit;
+  font-size:.94rem;
+  color:var(--bark);
+  transition:border-color .22s ease, box-shadow .22s ease, background-color .22s ease;
+}
+.form-field input::placeholder,
+.form-field textarea::placeholder{color:rgba(111,101,88,.62)}
+.form-field input:focus,
+.form-field textarea:focus{
+  outline:none;
+  background:var(--paper);
+  border-color:var(--green);
+  box-shadow:0 0 0 3px rgba(58,90,68,.14);
+}
+.form-field textarea{
+  resize:vertical;
+  min-height:112px;
+}
+.contact-form .btn{width:100%;margin-top:6px}
+.form-status{
+  margin-top:14px;
+  font-size:.9rem;
+  font-weight:600;
+  color:var(--green);
+  opacity:0;
+  transition:opacity .3s ease;
+}
+.form-status.show{opacity:1}
+
+/* ============================================================
+   ПОДВАЛ
+   ============================================================ */
+.site-footer{
+  background:var(--green-deep);
+  color:rgba(233,227,212,.8);
+  padding:48px 0 36px;
+}
+.footer-inner{
+  display:grid;
+  grid-template-columns:1.4fr 1fr;
+  gap:32px 48px;
+  align-items:start;
+}
+.footer-brand .logo-text{
+  color:#f6f2e6;
+  font-size:1.28rem;
+  display:block;
+  margin-bottom:12px;
+}
+.footer-brand p{
+  font-size:.9rem;
+  max-width:340px;
+  color:rgba(233,227,212,.66);
+}
+.footer-nav{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px 26px;
+  justify-content:flex-end;
+}
+.footer-nav a{
+  font-size:.9rem;
+  color:rgba(233,227,212,.82);
+  transition:color .22s ease;
+}
+.footer-nav a:hover{color:var(--gold)}
+.footer-copy{
+  grid-column:1 / -1;
+  padding-top:24px;
+  border-top:1px solid rgba(233,227,212,.14);
+  font-size:.82rem;
+  color:rgba(233,227,212,.55);
+}
+
+/* ============================================================
+   УВЕДОМЛЕНИЕ (TOAST)
+   ============================================================ */
+.toast{
+  position:fixed;
+  left:50%;
+  bottom:28px;
+  z-index:200;
+  max-width:calc(100% - 32px);
+  padding:14px 24px;
+  border-radius:14px;
+  background:var(--green-deep);
+  color:#f7f3e8;
+  font-size:.92rem;
+  font-weight:500;
+  text-align:center;
+  box-shadow:var(--shadow-lg);
+  opacity:0;
+  transform:translate(-50%,20px);
+  pointer-events:none;
+  transition:opacity .3s ease, transform .3s ease;
+}
+.toast.show{
+  opacity:1;
+  transform:translate(-50%,0);
+}
+
+/* ============================================================
+   АДАПТИВНОСТЬ
+   ============================================================ */
+@media (max-width:1024px){
+  .adv-grid{grid-template-columns:repeat(2,1fr)}
+  .hero-grid{gap:36px}
+  .about-grid{gap:36px}
+}
+
+@media (max-width:900px){
+  .nav{
+    position:absolute;
+    top:100%;
+    left:0;
+    right:0;
+    flex-direction:column;
+    align-items:stretch;
+    gap:2px;
+    padding:0 20px;
+    max-height:0;
+    overflow:hidden;
+    background:var(--paper);
+    border-bottom:1px solid var(--line);
+    box-shadow:var(--shadow-md);
+    transition:max-height .38s ease, padding .38s ease;
+  }
+  .nav.open{
+    max-height:460px;
+    padding:14px 20px 20px;
+  }
+  .nav a{
+    padding:13px 12px;
+    border-radius:12px;
+    font-size:1rem;
+  }
+  .nav a::after{display:none}
+  .nav a:hover,
+  .nav a.active{background:rgba(58,90,68,.09)}
+  .burger{display:flex}
+
+  .hero{padding:120px 0 70px}
+  .hero-grid{grid-template-columns:1fr}
+  .hero-visual{min-height:360px;order:-1;margin-top:10px}
+  .hero-cup{width:min(100%,300px)}
+  .hero-disc{width:min(100%,330px)}
+  .hero-sub{max-width:none}
+  .float-tag{font-size:.78rem;padding:8px 13px}
+
+  .about-grid{grid-template-columns:1fr}
+  .delivery-grid{grid-template-columns:1fr}
+  .contacts-grid{grid-template-columns:1fr}
+  .brew-rules{grid-template-columns:1fr}
+}
+
+@media (max-width:720px){
+  .section{padding:72px 0}
+  .section-head{margin-bottom:36px}
+  .brew-params{grid-template-columns:1fr}
+  .brew-panel{padding:24px 20px}
+  .contact-form{padding:26px 22px}
+  .footer-inner{grid-template-columns:1fr}
+  .footer-nav{justify-content:flex-start}
+  .hero-facts{gap:20px}
+}
+
+@media (max-width:560px){
+  .adv-grid{grid-template-columns:1fr}
+  .hero h1{font-size:2.3rem}
+  .hero-actions .btn{flex:1 1 100%}
+  .about-stats li{flex:1 1 100%}
+  .float-tag{display:none}
+  .tea-grid{grid-template-columns:1fr}
+  .cart-btn span.cart-label{display:none}
+}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{
+    animation-duration:.01ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.01ms !important;
+  }
+  .js .reveal{opacity:1 !important;transform:none !important}
+}
+</style>
+</head>
+<body>
+
+<!-- ======================= ШАПКА ======================= -->
+<header class="site-header" id="top">
+  <div class="container header-inner">
+    <a class="logo" href="#hero" aria-label="Лист и Чашка — на главную">
+      <span class="logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 4c0 9-5 13-11 13H5c0-9 5-13 11-13h4Z"/>
+          <path d="M4 20c2-5 5-8 10-10"/>
+        </svg>
+      </span>
+      <span class="logo-text">Лист <span>и</span> Чашка</span>
+    </a>
+
+    <nav class="nav" id="main-nav" aria-label="Основная навигация">
+      <a href="#about">О магазине</a>
+      <a href="#advantages">Преимущества</a>
+      <a href="#catalog">Каталог</a>
+      <a href="#brewing">Заваривание</a>
+      <a href="#delivery">Доставка</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="cart-btn" id="cartBtn" type="button" aria-label="Корзина">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 7h12l-1.2 12.2a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8L6 7Z"/>
+          <path d="M9 7V5.5a3 3 0 0 1 6 0V7"/>
+        </svg>
+        <span class="cart-label">Корзина</span>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+
+      <button class="burger" id="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="main-nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- ======================= ГЛАВНЫЙ ЭКРАН ======================= -->
+  <section class="hero" id="hero">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <span class="hero-badge"><span class="dot" aria-hidden="true"></span>Свежий лист с 2014 года</span>
+        <h1>Чай, который<br><em>хочется пить</em> медленно</h1>
+        <p class="hero-sub">
+          Привозим небольшие партии с плантаций Японии, Китая, Индии и Непала.
+          Помогаем выбрать, даём попробовать и рассказываем, как раскрыть вкус.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#catalog">Перейти в каталог</a>
+          <a class="btn btn-ghost" href="#about">О магазине</a>
+        </div>
+        <ul class="hero-facts">
+          <li><strong>120+</strong><span>сортов чая</span></li>
+          <li><strong>18</strong><span>стран-поставщиков</span></li>
+          <li><strong>1–2 дня</strong><span>доставка по городу</span></li>
+        </ul>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-disc" aria-hidden="true"></div>
+        <svg class="hero-cup" viewBox="0 0 320 300" aria-hidden="true">
+          <ellipse class="svg-shadow" cx="160" cy="266" rx="112" ry="18"/>
+          <ellipse class="svg-saucer" cx="160" cy="258" rx="106" ry="20"/>
+          <ellipse class="svg-saucer-in" cx="160" cy="254" rx="84" ry="14"/>
+
+          <path class="svg-handle" d="M236 138c36-6 52 16 46 40-6 26-34 36-60 30"/>
+          <path class="svg-cup" d="M72 124h176l-13 88q-3 28-33 28H118q-30 0-33-28z"/>
+
+          <ellipse class="svg-liquid" cx="160" cy="126" rx="86" ry="16"/>
+          <ellipse class="svg-liquid-hi" cx="132" cy="121" rx="34" ry="6"/>
+          <ellipse class="svg-rim" cx="160" cy="124" rx="88" ry="17"/>
+
+          <path class="svg-steam" d="M124 98c-12-12 12-20 0-38"/>
+          <path class="svg-steam" d="M160 90c-12-12 12-22 0-40"/>
+          <path class="svg-steam" d="M196 98c-12-12 12-20 0-38"/>
+
+          <g transform="translate(20 56) rotate(-18)">
+            <path class="svg-leaf" d="M0 0c14-12 32-8 38 6-14 10-30 8-38-6z"/>
+          </g>
+          <g transform="translate(26 208) rotate(28)">
+            <path class="svg-leaf" d="M0 0c14-12 32-8 38 6-14 10-30 8-38-6z"/>
+          </g>
+        </svg>
+
+        <div class="float-tag tag-1">Свежий сбор</div>
+        <div class="float-tag tag-2">Дегустация в лавке</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= О МАГАЗИНЕ ======================= -->
+  <section class="section" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <span class="eyebrow">О магазине</span>
+          <h2 class="section-title">Чайная лавка, в которую хочется возвращаться</h2>
+          <p>
+            «Лист и Чашка» появилась в 2014 году как маленькая полка с шестью сортами
+            в мастерской на Чистых прудах. Сегодня мы привозим чай из восемнадцати стран —
+            от японских плантаций до непальских высокогорий, — но принцип остался прежним:
+            сначала пробуем сами, потом предлагаем вам.
+          </p>
+          <p>
+            Мы не гоняемся за объёмами. Каждая партия небольшая, а лист попадает на полку
+            в первые месяцы после сбора. Помогаем выбрать, рассказываем, как заваривать,
+            и всегда даём попробовать перед покупкой.
+          </p>
+          <ul class="about-stats">
+            <li><strong>10 лет</strong><span>в чайном деле</span></li>
+            <li><strong>120+</strong><span>сортов в лавке</span></li>
+            <li><strong>18</strong><span>стран-поставщиков</span></li>
+          </ul>
+        </div>
+
+        <aside class="about-card reveal" style="--d:.12s">
+          <div class="quote-mark" aria-hidden="true">&ldquo;</div>
+          <p class="quote-text">
+            Хороший чай — это не про скорость. Это про внимание: к листу,
+            к воде и к паузе, которую вы себе подарили.
+          </p>
+          <div class="quote-author">
+            <span class="author-avatar" aria-hidden="true">А</span>
+            <div>
+              <strong>Анна Листвина</strong>
+              <span>основательница лавки</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= ПРЕИМУЩЕСТВА ======================= -->
+  <section class="section advantages" id="advantages">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Преимущества</span>
+        <h2 class="section-title">Почему за чаем идут к нам</h2>
+        <p class="section-sub">Четыре причины, по которым гости возвращаются в лавку снова.</p>
+      </div>
+
+      <div class="adv-grid">
+        <article class="adv-card reveal">
+          <div class="adv-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 4c0 9-5 13-11 13H5c0-9 5-13 11-13h4Z"/>
+              <path d="M4 20c2-5 5-8 10-10"/>
+            </svg>
+          </div>
+          <h3>Прямые поставки</h3>
+          <p>Работаем с плантациями напрямую — без посредников и долгого хранения на складах.</p>
+        </article>
+
+        <article class="adv-card reveal" style="--d:.08s">
+          <div class="adv-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="8.5"/>
+              <path d="M12 7.5V12l3 2"/>
+            </svg>
+          </div>
+          <h3>Свежесть урожая</h3>
+          <p>Партии не залёживаются: от сбора до полки проходит не больше полугода.</p>
+        </article>
+
+        <article class="adv-card reveal" style="--d:.16s">
+          <div class="adv-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 8h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8Z"/>
+              <path d="M17 9h2a2.5 2.5 0 0 1 0 5h-2"/>
+              <path d="M7.5 4v1.5M11.5 3v2M15.5 4v1.5"/>
+            </svg>
+          </div>
+          <h3>Дегустации в лавке</h3>
+          <p>Можно попробовать любой сорт перед покупкой и сравнить несколько в один вечер.</p>
+        </article>
+
+        <article class="adv-card reveal" style="--d:.24s">
+          <div class="adv-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="8" width="18" height="12" rx="2.5"/>
+              <path d="M3 13h18M12 8v12"/>
+            </svg>
+          </div>
+          <h3>Подарочная упаковка</h3>
+          <p>Соберём набор в крафтовой коробке, добавим открытку и подпишем от руки.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= КАТАЛОГ ======================= -->
+  <section class="section" id="catalog">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Каталог</span>
+        <h2 class="section-title">Популярные сорта</h2>
+        <p class="section-sub">
+          Шесть позиций, которые чаще всего уезжают из лавки. Цены указаны за упаковку.
+        </p>
+      </div>
+
+      <div class="tea-grid">
+
+        <!-- 1 -->
+        <article class="tea-card reveal" style="--liquid:#7ba35c;--tint1:#eef4e6;--tint2:#dce9ce">
+          <div class="tea-art">
+            <svg viewBox="0 0 220 170" aria-hidden="true">
+              <ellipse class="svg-shadow" cx="110" cy="152" rx="66" ry="10"/>
+              <ellipse class="svg-saucer" cx="110" cy="148" rx="62" ry="12"/>
+              <ellipse class="svg-saucer-in" cx="110" cy="145" rx="48" ry="8"/>
+              <path class="svg-handle" d="M160 82c22-4 32 10 28 24-4 16-20 22-36 18"/>
+              <path class="svg-cup" d="M44 72h132l-8 56q-2 16-20 16H72q-18 0-20-16z"/>
+              <ellipse class="svg-liquid" cx="110" cy="73" rx="63" ry="11"/>
+              <ellipse class="svg-liquid-hi" cx="94" cy="70" rx="22" ry="4"/>
+              <ellipse class="svg-rim" cx="110" cy="72" rx="66" ry="12"/>
+              <path class="svg-steam" d="M92 54c-7-9 7-14 0-24"/>
+              <path class="svg-steam" d="M110 48c-7-9 7-15 0-26"/>
+              <path class="svg-steam" d="M128 54c-7-9 7-14 0-24"/>
+            </svg>
+          </div>
+          <div class="tea-body">
+            <span class="tea-type">Зелёный · 100 г</span>
+            <h3 class="tea-name">«Жемчужина Востока»</h3>
+            <p class="tea-desc">Мягкий, с нотами свежей травы и сливочным послевкусием.</p>
+            <div class="tea-meta">
+              <span class="tea-price">690 ₽</span>
+              <button class="add-btn" type="button" data-name="Жемчужина Востока" data-price="690">В корзину</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2 -->
+        <article class="tea-card reveal" style="--liquid:#a8612f;--tint1:#f7ece1;--tint2:#edd7c2;--d:.08s">
+          <div class="tea-art">
+            <svg viewBox="0 0 220 170" aria-hidden="true">
+              <ellipse class="svg-shadow" cx="110" cy="152" rx="66" ry="10"/>
+              <ellipse class="svg-saucer" cx="110" cy="148" rx="62" ry="12"/>
+              <ellipse class="svg-saucer-in" cx="110" cy="145" rx="48" ry="8"/>
+              <path class="svg-handle" d="M160 82c22-4 32 10 28 24-4 16-20 22-36 18"/>
+              <path class="svg-cup" d="M44 72h132l-8 56q-2 16-20 16H72q-18 0-20-16z"/>
+              <ellipse class="svg-liquid" cx="110" cy="73" rx="63" ry="11"/>
+              <ellipse class="svg-liquid-hi" cx="94" cy="70" rx="22" ry="4"/>
+              <ellipse class="svg-rim" cx="110" cy="72" rx="66" ry="12"/>
+              <path class="svg-steam" d="M92 54c-7-9 7-14 0-24"/>
+              <path class="svg-steam" d="M110 48c-7-9 7-15 0-26"/>
+              <path class="svg-steam" d="M128 54c-7-9 7-14 0-24"/>
+            </svg>
+          </div>
+          <div class="tea-body">
+            <span class="tea-type">Чёрный · 100 г</span>
+            <h3 class="tea-name">«Дымный Эрл Грей»</h3>
+            <p class="tea-desc">Бергамот и лёгкая дымность: крепкий, бодрящий, для утра.</p>
+            <div class="tea-meta">
+              <span class="tea-price">540 ₽</span>
+              <button class="add-btn" type="button" data-name="Дымный Эрл Грей" data-price="540">В корзину</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3 -->
+        <article class="tea-card reveal" style="--liquid:#c8912f;--tint1:#faf0da;--tint2:#f0dfb6;--d:.16s">
+          <div class="tea-art">
+            <svg viewBox="0 0 220 170" aria-hidden="true">
+              <ellipse class="svg-shadow" cx="110" cy="152" rx="66" ry="10"/>
+              <ellipse class="svg-saucer" cx="110" cy="148" rx="62" ry="12"/>
+              <ellipse class="svg-saucer-in" cx="110" cy="145" rx="48" ry="8"/>
+              <path class="svg-handle" d="M160 82c22-4 32 10 28 24-4 16-20 22-36 18"/>
+              <path class="svg-cup" d="M44 72h132l-8 56q-2 16-20 16H72q-18 0-20-16z"/>
+              <ellipse class="svg-liquid" cx="110" cy="73" rx="63" ry="11"/>
+              <ellipse class="svg-liquid-hi" cx="94" cy="70" rx="22" ry="4"/>
+              <ellipse class="svg-rim" cx="110" cy="72" rx="66" ry="12"/>
+              <path class="svg-steam" d="M92 54c-7-9 7-14 0-24"/>
+              <path class="svg-steam" d="M110 48c-7-9 7-15 0-26"/>
+              <path class="svg-steam" d="M128 54c-7-9 7-14 0-24"/>
+            </svg>
+          </div>
+          <div class="tea-body">
+            <span class="tea-type">Улун · 100 г</span>
+            <h3 class="tea-name">«Молочный улун»</h3>
+            <p class="tea-desc">Кремовый аромат, карамельные ноты и долгое послевкусие.</p>
+            <div class="tea-meta">
+              <span class="tea-price">780 ₽</span>
+              <button class="add-btn" type="button" data-name="Молочный улун" data-price="780">В корзину</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4 -->
+        <article class="tea-card reveal" style="--liquid:#d3c68e;--tint1:#f7f4e4;--tint2:#eae4c8">
+          <div class="tea-art">
+            <svg viewBox="0 0 220 170" aria-hidden="true">
+              <ellipse class="svg-shadow" cx="110" cy="152" rx="66" ry="10"/>
+              <ellipse class="svg-saucer" cx="110" cy="148" rx="62" ry="12"/>
+              <ellipse class="svg-saucer-in" cx="110" cy="145" rx="48" ry="8"/>
+              <path class="svg-handle" d="M160 82c22-4 32 10 28 24-4 16-20 22-36 18"/>
+              <path class="svg-cup" d="M44 72h132l-8 56q-2 16-20 16H72q-18 0-20-16z"/>
+              <ellipse class="svg-liquid" cx="110" cy="73" rx="63" ry="11"/>
+              <ellipse class="svg-liquid-hi" cx="94" cy="70" rx="22" ry="4"/>
+              <ellipse class="svg-rim" cx="110" cy="72" rx="66" ry="12"/>
+              <path class="svg-steam" d="M92 54c-7-9 7-14 0-24"/>
+              <path class="svg-steam" d="M110 48c-7-9 7-15 0-26"/>
+              <path class="svg-steam" d="M128 54c-7-9 7-14 0-24"/>
+            </svg>
+          </div>
+          <div class="tea-body">
+            <span class="tea-type">Белый · 50 г</span>
+            <h3 class="tea-name">«Серебряная игла»</h3>
+            <p class="tea-desc">Нежные почки, тонкий цветочный аромат и自然ная сладость.</p>
+            <div class="tea-meta">
+              <span class="tea-price">990 ₽</span>
+              <button class="add-btn" type="button" data-name="Серебряная игла" data-price="990">В корзину</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 5 -->
+        <article class="tea-card reveal" style="--liquid:#c26a72;--tint1:#f9e9ea;--tint2:#f0d2d6;--d:.08s">
+          <div class="tea-art">
+            <svg viewBox="0 0 220 170" aria-hidden="true">
+              <ellipse class="svg-shadow" cx="110" cy="152" rx="66" ry="10"/>
+              <ellipse class="svg-saucer" cx="110" cy="148" rx="62" ry="12"/>
+              <ellipse class="svg-saucer-in" cx="110" cy="145" rx="48" ry="8"/>
+              <path class="svg-handle" d="M160 82c22-4 32 10 28 24-4 16-20 22-36 18"/>
+              <path class="svg-cup" d="M44 72h132l-8 56q-2 16-20 16H72q-18 0-20-16z"/>
+              <ellipse class="svg-liquid" cx="110" cy="73" rx="63" ry="11"/>
+              <ellipse class="svg-liquid-hi" cx="94" cy="70" rx="22" ry="4"/>
+              <ellipse class="svg-rim" cx="110" cy="72" rx="66" ry="12"/>
+              <path class="svg-steam" d="M92 54c-7-9 7-14 0-24"/>
+              <path class="svg-steam" d="M110 48c-7-9 7-15 0-26"/>
+              <path class="svg-steam" d="M128 54c-7-9 7-14 0-24"/>
+            </svg>
+          </div>
+          <div class="tea-body">
+            <span class="tea-type">Травяной · 80 г</span>
+            <h3 class="tea-name">«Лесные травы»</h3>
+            <p class="tea-desc">Мята, чабрец и липа — вечерний сбор для тишины и покоя.</p>
+            <div class="tea-meta">
+              <span class="tea-price">430 ₽</span>
+              <button class="add-btn" type="button" data-name="Лесные травы" data-price="430">В корзину</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 6 -->
+        <article class="tea-card reveal" style="--liquid:#c07434;--tint1:#fbeee0;--tint2:#f2dcc4;--d:.16s">
+          <div class="tea-art">
+            <svg viewBox="0 0 220 170" aria-hidden="true">
+              <ellipse class="svg-shadow" cx="110" cy="152" rx="66" ry="10"/>
+              <ellipse class="svg-saucer" cx="110" cy="148" rx="62" ry="12"/>
+              <ellipse class="svg-saucer-in" cx="110" cy="145" rx="48" ry="8"/>
+              <path class="svg-handle" d="M160 82c22-4 32 10 28 24-4 16-20 22-36 18"/>
+              <path class="svg-cup" d="M44 72h132l-8 56q-2 16-20 16H72q-18 0-20-16z"/>
+              <ellipse class="svg-liquid" cx="110" cy="73" rx="63" ry="11"/>
+              <ellipse class="svg-liquid-hi" cx="94" cy="70" rx="22" ry="4"/>
+              <ellipse class="svg-rim" cx="110" cy="72" rx="66" ry="12"/>
+              <path class="svg-steam" d="M92 54c-7-9 7-14 0-24"/>
+              <path class="svg-steam" d="M110 48c-7-9 7-15 0-26"/>
+              <path class="svg-steam" d="M128 54c-7-9 7-14 0-24"/>
+            </svg>
+          </div>
+          <div class="tea-body">
+            <span class="tea-type">Чёрный · 100 г</span>
+            <h3 class="tea-name">«Пряный масала»</h3>
+            <p class="tea-desc">Кардамон, корица и имбирь — согревающий зимний купаж.</p>
+            <div class="tea-meta">
+              <span class="tea-price">620 ₽</span>
+              <button class="add-btn" type="button" data-name="Пряный масала" data-price="620">В корзину</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= ЗАВАРИВАНИЕ ======================= -->
+  <section class="section brewing" id="brewing">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Заваривание</span>
+        <h2 class="section-title">Как раскрыть вкус</h2>
+        <p class="section-sub">Выберите тип чая — покажем температуру, время и пропорции.</p>
+      </div>
+
+      <div class="brew-tabs reveal" role="tablist" aria-label="Тип чая">
+        <button class="brew-tab active" type="button" role="tab" aria-selected="true" data-brew="green">Зелёный</button>
+        <button class="brew-tab" type="button" role="tab" aria-selected="false" data-brew="black">Чёрный</button>
+        <button class="brew-tab" type="button" role="tab" aria-selected="false" data-brew="oolong">Улун</button>
+        <button class="brew-tab" type="button" role="tab" aria-selected="false" data-brew="white">Белый</button>
+        <button class="brew-tab" type="button" role="tab" aria-selected="false" data-brew="herbal">Травяной</button>
+      </div>
+
+      <div class="brew-panel reveal" id="brewPanel" role="tabpanel" tabindex="0" style="--d:.1s">
+        <div class="brew-params">
+          <div class="brew-param">
+            <span class="bp-label">Температура воды</span>
+            <span class="bp-value">75–80 °C</span>
+          </div>
+          <div class="brew-param">
+            <span class="bp-label">Время настаивания</span>
+            <span class="bp-value">2–3 минуты</span>
+          </div>
+          <div class="brew-param">
+            <span class="bp-label">Пропорция</span>
+            <span class="bp-value">3 г на 200 мл</span>
+          </div>
+        </div>
+        <p class="brew-tip">Не заливайте зелёный чай крутым кипятком — лист «сварится» и отдаст горечь вместо свежести.</p>
+      </div>
+
+      <ul class="brew-rules reveal" style="--d:.16s">
+        <li><span class="rule-num">1</span><span>Прогрейте посуду кипятком — чай дольше остаётся тёплым.</span></li>
+        <li><span class="rule-num">2</span><span>Используйте мягкую воду: она не перебивает аромат листа.</span></li>
+        <li><span class="rule-num">3</span><span>Слейте настой полностью — лист не должен плавать в воде.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ======================= ДОСТАВКА ======================= -->
+  <section class="section" id="delivery">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Доставка</span>
+        <h2 class="section-title">Доставим бережно и быстро</h2>
+        <p class="section-sub">Каждая посылка едет в крафтовой коробке с защитой от сминания.</p>
+      </div>
+
+      <div class="delivery-grid">
+        <article class="delivery-card reveal">
+          <div class="delivery-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2.5 7h10.5v9H2.5z"/>
+              <path d="M13 10h4l3.5 3.5V16H13z"/>
+              <circle cx="7" cy="18" r="1.7"/>
+              <circle cx="17.5" cy="18" r="1.7"/>
+            </svg>
+          </div>
+          <h3>Курьером по городу</h3>
+          <p>Доставим в удобный интервал с 10:00 до 21:00, в том числе в день заказа.</p>
+          <div class="delivery-price">300 ₽ <small>1–2 дня</small></div>
+        </article>
+
+        <article class="delivery-card reveal" style="--d:.08s">
+          <div class="delivery-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z"/>
+              <circle cx="12" cy="10" r="2.5"/>
+            </svg>
+          </div>
+          <h3>Пункт выдачи</h3>
+          <p>Более 900 точек по России. Заберёте заказ по коду из SMS.</p>
+          <div class="delivery-price">150 ₽ <small>2–4 дня</small></div>
+        </article>
+
+        <article class="delivery-card reveal" style="--d:.16s">
+          <div class="delivery-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="6" width="18" height="12" rx="2.5"/>
+              <path d="m3.8 7.4 8.2 5.8 8.2-5.8"/>
+            </svg>
+          </div>
+          <h3>Почтой России</h3>
+          <p>Доставим в любой населённый пункт, даже самый отдалённый.</p>
+          <div class="delivery-price">от 250 ₽ <small>3–7 дней</small></div>
+        </article>
+      </div>
+
+      <p class="delivery-note reveal" style="--d:.2s">
+        Бесплатная доставка курьером при заказе от 3000 ₽. Отправляем заказы в день оплаты,
+        если оплата поступила до 15:00. Самовывоз из лавки на Чистых прудах — всегда бесплатно.
+      </p>
+    </div>
+  </section>
+
+  <!-- ======================= КОНТАКТЫ ======================= -->
+  <section class="section contacts" id="contacts">
+    <div class="container">
+      <div class="contacts-grid">
+
+        <div class="contacts-info reveal">
+          <span class="eyebrow">Контакты</span>
+          <h2 class="section-title">Заходите на чашку</h2>
+          <p class="section-sub">
+            Мы в двух минутах от метро «Чистые пруды». Здесь можно посидеть,
+            послушать, как шумит чайник, и выбрать свой сорт.
+          </p>
+
+          <ul class="contact-list">
+            <li>
+              <span class="contact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z"/>
+                  <circle cx="12" cy="10" r="2.5"/>
+                </svg>
+              </span>
+              <div>
+                <span>Адрес</span>
+                <strong>Москва, ул. Чайная, 14</strong>
+              </div>
+            </li>
+            <li>
+              <span class="contact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6.2 3.6 8.8 3l1.6 4-2 1.6a11.5 11.5 0 0 0 5 5L15 11.6l4 1.6-.6 2.6a2 2 0 0 1-2.2 1.6C10.6 17 7 13.4 4.6 5.8a2 2 0 0 1 1.6-2.2Z"/>
+                </svg>
+              </span>
+              <div>
+                <span>Телефон</span>
+                <a href="tel:+74951234567"><strong>+7 (495) 123-45-67</strong></a>
+              </div>
+            </li>
+            <li>
+              <span class="contact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="6" width="18" height="12" rx="2.5"/>
+                  <path d="m3.8 7.4 8.2 5.8 8.2-5.8"/>
+                </svg>
+              </span>
+              <div>
+                <span>Почта</span>
+                <a href="mailto:hello@listichashka.ru"><strong>hello@listichashka.ru</strong></a>
+              </div>
+            </li>
+            <li>
+              <span class="contact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="8.5"/>
+                  <path d="M12 7.5V12l3 2"/>
+                </svg>
+              </span>
+              <div>
+                <span>Часы работы</span>
+                <strong>Ежедневно с 10:00 до 21:00</strong>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <form class="contact-form reveal" id="contactForm" style="--d:.12s" novalidate>
+          <h3>Напишите нам</h3>
+          <p class="form-hint">Поможем выбрать чай, соберём набор в подарок или ответим на вопрос.</p>
+
+          <div class="form-field">
+            <label for="field-name">Как вас зовут</label>
+            <input id="field-name" name="name" type="text" placeholder="Анна" autocomplete="name">
+          </div>
+
+          <div class="form-field">
+            <label for="field-email">Электронная почта</label>
+            <input id="field-email" name="email" type="email" placeholder="anna@example.ru" autocomplete="email">
+          </div>
+
+          <div class="form-field">
+            <label for="field-message">Сообщение</label>
+            <textarea id="field-message" name="message" placeholder="Хочу подобрать чай в подарок..."></textarea>
+          </div>
+
+          <button class="btn btn-primary" type="submit">Отправить сообщение</button>
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+        </form>
+
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ======================= ПОДВАЛ ======================= -->
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <span class="logo-text">Лист и Чашка</span>
+      <p>Чайная лавка на Чистых прудах. Привозим свежий лист с плантаций с 2014 года.</p>
+    </div>
+
+    <nav class="footer-nav" aria-label="Навигация в подвале">
+      <a href="#about">О магазине</a>
+      <a href="#advantages">Преимущества</a>
+      <a href="#catalog">Каталог</a>
+      <a href="#brewing">Заваривание</a>
+      <a href="#delivery">Доставка</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+
+    <p class="footer-copy">© 2024 «Лист и Чашка». Все права защищены.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ============================================================
+     ШАПКА: фон при прокрутке
+     ============================================================ */
+  var header = document.querySelector('.site-header');
+
+  function updateHeader() {
+    if (window.scrollY > 10) {
+      header.classList.add('scrolled');
+    } else {
+      header.classList.remove('scrolled');
+    }
+  }
+  updateHeader();
+  window.addEventListener('scroll', updateHeader, { passive: true });
+
+  /* ============================================================
+     МОБИЛЬНОЕ МЕНЮ
+     ============================================================ */
+  var burger = document.getElementById('burger');
+  var nav = document.getElementById('main-nav');
+  var navLinks = Array.prototype.slice.call(nav.querySelectorAll('a'));
+
+  function closeMenu() {
+    nav.classList.remove('open');
+    burger.classList.remove('active');
+    burger.setAttribute('aria-expanded', 'false');
+    burger.setAttribute('aria-label', 'Открыть меню');
+  }
+
+  burger.addEventListener('click', function () {
+    var isOpen = nav.classList.toggle('open');
+    burger.classList.toggle('active', isOpen);
+    burger.setAttribute('aria-expanded', String(isOpen));
+    burger.setAttribute('aria-label', isOpen ? 'Закрыть меню' : 'Открыть меню');
+  });
+
+  navLinks.forEach(function (link) {
+    link.addEventListener('click', closeMenu);
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && nav.classList.contains('open')) {
+      closeMenu();
+      burger.focus();
+    }
+  });
+
+  document.addEventListener('click', function (e) {
+    if (!nav.classList.contains('open')) return;
+    if (nav.contains(e.target) || burger.contains(e.target)) return;
+    closeMenu();
+  });
+
+  window.addEventListener('resize', function () {
+    if (window.innerWidth > 900) closeMenu();
+  });
+
+  /* ============================================================
+     ПОДСВЕТКА АКТИВНОГО ПУНКТА МЕНЮ
+     ============================================================ */
+  var sections = navLinks
+    .map(function (link) { return document.querySelector(link.getAttribute('href')); })
+    .filter(Boolean);
+
+  if ('IntersectionObserver' in window && sections.length) {
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        var id = '#' + entry.target.id;
+        navLinks.forEach(function (link) {
+          link.classList.toggle('active', link.getAttribute('href') === id);
+        });
+      });
+    }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+
+    sections.forEach(function (section) { spy.observe(section); });
+  }
+
+  /* ============================================================
+     ПОЯВЛЕНИЕ БЛОКОВ ПРИ ПРОКРУТКЕ
+     ============================================================ */
+  var revealItems = document.querySelectorAll('.reveal');
+
+  if ('IntersectionObserver' in window) {
+    var revealObserver = new IntersectionObserver(function (entries, observer) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+
+    revealItems.forEach(function (item) { revealObserver.observe(item); });
+  } else {
+    revealItems.forEach(function (item) { item.classList.add('visible'); });
+  }
+
+  /* ============================================================
+     УВЕДОМЛЕНИЯ
+     ============================================================ */
+  var toastEl = null;
+  var toastTimer = null;
+
+  function showToast(message) {
+    if (!toastEl) {
+      toastEl = document.createElement('div');
+      toastEl.className = 'toast';
+      toastEl.setAttribute('role', 'status');
+      toastEl.setAttribute('aria-live', 'polite');
+      document.body.appendChild(toastEl);
+    }
+    toastEl.textContent = message;
+    // перезапуск анимации
+    toastEl.classList.remove('show');
+    void toastEl.offsetWidth;
+    toastEl.classList.add('show');
+
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      toastEl.classList.remove('show');
+    }, 2800);
+  }
+
+  /* ============================================================
+     КОРЗИНА
+     ============================================================ */
+  var cartCountEl = document.getElementById('cartCount');
+  var cartBtn = document.getElementById('cartBtn');
+  var cartCount = 0;
+  var cartSum = 0;
+
+  function plural(n, one, few, many) {
+    var n10 = n % 10;
+    var n100 = n % 100;
+    if (n10 === 1 && n100 !== 11) return one;
+    if (n10 >= 2 && n10 <= 4 && (n100 < 10 || n100 >= 20)) return few;
+    return many;
+  }
+
+  document.querySelectorAll('.add-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var price = Number(btn.dataset.price) || 0;
+      var name = btn.dataset.name || 'Чай';
+      cartCount += 1;
+      cartSum += price;
+
+      cartCountEl.textContent = String(cartCount);
+      cartCountEl.classList.remove('pop');
+      void cartCountEl.offsetWidth;
+      cartCountEl.classList.add('pop');
+
+      showToast('«' + name + '» добавлен в корзину');
+    });
+  });
+
+  cartBtn.addEventListener('click', function () {
+    if (cartCount === 0) {
+      showToast('Корзина пока пуста — загляните в каталог');
+    } else {
+      showToast(
+        'В корзине ' + cartCount + ' ' +
+        plural(cartCount, 'товар', 'товара', 'товаров') +
+        ' на ' + cartSum.toLocaleString('ru-RU') + ' ₽'
+      );
+    }
+  });
+
+  /* ============================================================
+     ЗАВАРИВАНИЕ: ПЕРЕКЛЮЧЕНИЕ ТИПОВ ЧАЯ
+     ============================================================ */
+  var brewData = {
+    green: {
+      temp: '75–80 °C',
+      time: '2–3 минуты',
+      ratio: '3 г на 200 мл',
+      tip: 'не заливайте зелёный чай крутым кипятком — лист «сварится» и отдаст горечь вместо свежести.'
+    },
+    black: {
+      temp: '90–95 °C',
+      time: '3–5 минут',
+      ratio: '4 г на 200 мл',
+      tip: 'чёрный чай любит горячую воду и терпение: дайте листу раскрыться полностью.'
+    },
+    oolong: {
+      temp: '85–90 °C',
+      time: '2–4 минуты',
+      ratio: '5 г на 200 мл',
+      tip: 'улун выдерживает 5–7 проливов, и каждый раскрывается новыми нотами.'
+    },
+    white: {
+      temp: '80–85 °C',
+      time: '3–5 минут',
+      ratio: '4 г на 200 мл',
+      tip: 'белый чай настаивается долго, но категорически не переносит кипяток.'
+    },
+    herbal: {
+      temp: '95–100 °C',
+      time: '5–7 минут',
+      ratio: '5 г на 250 мл',
+      tip: 'травяным сборам нужно время — дайте травам отдать весь аромат.'
+    }
+  };
+
+  var brewTabs = Array.prototype.slice.call(document.querySelectorAll('.brew-tab'));
+  var brewPanel = document.getElementById('brewPanel');
+
+  function renderBrew(key) {
+    var data = brewData[key];
+    if (!data || !brewPanel) return;
+
+    brewPanel.innerHTML =
+      '<div class="brew-params">' +
+        '<div class="brew-param">' +
+          '<span class="bp-label">Температура воды</span>' +
+          '<span class="bp-value">' + data.temp + '</span>' +
+        '</div>' +
+        '<div class="brew-param">' +
+          '<span class="bp-label">Время настаивания</span>' +
+          '<span class="bp-value">' + data.time + '</span>' +
+        '</div>' +
+        '<div class="brew-param">' +
+          '<span class="bp-label">Пропорция</span>' +
+          '<span class="bp-value">' + data.ratio + '</span>' +
+        '</div>' +
+      '</div>' +
+      '<p class="brew-tip">' + data.tip + '</p>';
+  }
+
+  brewTabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      brewTabs.forEach(function (other) {
+        other.classList.remove('active');
+        other.setAttribute('aria-selected', 'false');
+      });
+      tab.classList.add('active');
+      tab.setAttribute('aria-selected', 'true');
+      renderBrew(tab.dataset.brew);
+    });
+  });
+
+  /* ============================================================
+     ФОРМА ОБРАТНОЙ СВЯЗИ
+     ============================================================ */
+  var form = document.getElementById('contactForm');
+  var formStatus = document.getElementById('formStatus');
+
+  if (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      var name = form.elements.name.value.trim();
+      var email = form.elements.email.value.trim();
+      var message = form.elements.message.value.trim();
+      var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+      if (!name || !email || !message) {
+        showToast('Заполните все поля формы');
+        return;
+      }
+      if (!emailPattern.test(email)) {
+        showToast('Проверьте адрес электронной почты');
+        return;
+      }
+
+      form.reset();
+      formStatus.textContent = 'Спасибо, ' + name + '! Мы ответим в течение дня.';
+      formStatus.classList.add('show');
+      showToast('Сообщение отправлено');
+
+      setTimeout(function () {
+        formStatus.classList.remove('show');
+        formStatus.textContent = '';
+      }, 6000);
+    });
+  }
+
+})();
+</script>
+</body>
+</html>
